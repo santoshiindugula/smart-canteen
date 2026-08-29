@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}
+AI Food Recommendations | Smart Canteen
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <h1>🤖 AI Food Recommendations</h1>
+
+    <p>
+        Smart suggestions based on your order history,
+        food popularity, and today's menu.
+    </p>
+
+</div>
+
+
+<div class="ai-box">
+
+    <h2>🧠 Your Smart Picks</h2>
+
+    <p>
+        {{ message }}
+    </p>
+
+</div>
+
+
+<h2 style="margin-bottom: 25px;">
+    🍴 Recommended For You
+</h2>
+
+
+{% if recommendations %}
+
+<div class="food-grid">
+
+    {% for item in recommendations %}
+
+        <div class="food-card">
+
+            <h3>
+                {{ item.food.name }}
+            </h3>
+
+            <div class="category">
+                {{ item.food.category }}
+            </div>
+
+            {% if item.food.description %}
+
+                <p class="description">
+                    {{ item.food.description }}
+                </p>
+
+            {% endif %}
+
+            <div class="price">
+                ₹{{ item.food.price }}
+            </div>
+
+            <p style="color:#6b7280; margin-bottom:15px;">
+                ⭐ AI Score: {{ item.score }}
+            </p>
+
+            <a href="{% url 'add_to_cart' item.food.id %}"
+               class="btn">
+
+                🛒 Add to Cart
+
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="food-card">
+
+    <h3>
+        😕 No recommendations yet
+    </h3>
+
+    <p class="description">
+
+        Try ordering something from today's menu.
+        Once you have some order history,
+        our AI recommendation system can learn your preferences.
+
+    </p>
+
+    <a href="{% url 'home' %}"
+       class="btn">
+
+        🍴 Browse Menu
+
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

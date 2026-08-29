@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}
+Smart Canteen
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>
+        Order smarter. Eat better. 🤖
+    </h1>
+
+    <p>
+        Welcome to Smart Canteen —
+        an intelligent food ordering system.
+    </p>
+
+</section>
+
+
+<section class="ai-box">
+
+    <h2>
+        🤖 AI Food Recommendations
+    </h2>
+
+    <p>
+        Our recommendation engine learns from
+        your previous orders and popular food items
+        to suggest what you might enjoy.
+    </p>
+
+    {% if user.is_authenticated %}
+
+        <a href="#menu"
+           class="btn btn-ai">
+
+            Get Recommendations
+
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'login' %}"
+           class="btn btn-ai">
+
+            Login to Get Personalized Recommendations
+
+        </a>
+
+    {% endif %}
+
+</section>
+
+
+<h2 id="menu">
+    Today's Menu 🍴
+</h2>
+
+<br>
+
+
+<div class="food-grid">
+
+    {% for food in foods %}
+
+        <div class="food-card">
+
+            <h3>
+                {{ food.name }}
+            </h3>
+
+            <div class="category">
+                {{ food.category }}
+            </div>
+
+            <p class="description">
+                {{ food.description }}
+            </p>
+
+            <div class="price">
+                ₹{{ food.price }}
+            </div>
+
+            <a
+                href="{% url 'add_to_cart' food.id %}"
+                class="btn">
+
+                Add to Cart
+
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+            No food items available.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

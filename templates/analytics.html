@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}
+Smart Canteen Analytics
+{% endblock %}
+
+
+{% block content %}
+
+<div class="hero">
+
+    <h1>📊 Smart Canteen Analytics</h1>
+
+    <p>
+        Admin dashboard for monitoring orders,
+        revenue and food popularity.
+    </p>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="food-grid">
+
+    <div class="food-card">
+
+        <h3>📦 Total Orders</h3>
+
+        <div class="price">
+            {{ total_orders }}
+        </div>
+
+        <p class="description">
+            Orders placed in the system
+        </p>
+
+    </div>
+
+
+    <div class="food-card">
+
+        <h3>💰 Revenue</h3>
+
+        <div class="price">
+            ₹{{ total_revenue }}
+        </div>
+
+        <p class="description">
+            Active + completed orders
+        </p>
+
+    </div>
+
+
+    <div class="food-card">
+
+        <h3>⏳ Pending Orders</h3>
+
+        <div class="price">
+            {{ pending_orders }}
+        </div>
+
+        <p class="description">
+            Orders waiting to be prepared
+        </p>
+
+    </div>
+
+
+    <div class="food-card">
+
+        <h3>✅ Completed</h3>
+
+        <div class="price">
+            {{ completed_orders }}
+        </div>
+
+        <p class="description">
+            Successfully completed orders
+        </p>
+
+    </div>
+
+
+    <div class="food-card">
+
+        <h3>❌ Cancelled</h3>
+
+        <div class="price">
+            {{ cancelled_orders }}
+        </div>
+
+        <p class="description">
+            Cancelled customer orders
+        </p>
+
+    </div>
+
+
+    <div class="food-card">
+
+        <h3>🍴 Food Items</h3>
+
+        <div class="price">
+            {{ total_food_items }}
+        </div>
+
+        <p class="description">
+            {{ available_food_items }} currently available
+        </p>
+
+    </div>
+
+</div>
+
+
+<br><br>
+
+
+<!-- AI INSIGHT -->
+
+<div class="ai-box">
+
+    <h2>🤖 AI Food Demand Insight</h2>
+
+    {% if most_popular %}
+
+        <p style="margin-top:15px;">
+
+            🔥 <strong>{{ most_popular.food_item__name }}</strong>
+            is currently the most ordered food.
+
+        </p>
+
+        <p style="margin-top:10px;">
+
+            Total quantity sold:
+            <strong>{{ most_popular.total_sold }}</strong>
+
+        </p>
+
+        <p style="margin-top:10px;">
+
+            💡 AI Insight:
+            Consider preparing additional servings
+            of this item during peak hours.
+
+        </p>
+
+    {% else %}
+
+        <p style="margin-top:15px;">
+
+            Not enough order data yet.
+
+            Once customers place orders,
+            the system will identify popular foods.
+
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- TOP FOODS -->
+
+<h2 style="margin-bottom:25px;">
+    🔥 Top Selling Foods
+</h2>
+
+
+{% if top_foods %}
+
+<div class="food-grid">
+
+    {% for food in top_foods %}
+
+        <div class="food-card">
+
+            <h3>
+                {{ food.food_item__name }}
+            </h3>
+
+            <div class="price">
+                {{ food.total_sold }}
+            </div>
+
+            <p class="description">
+                servings sold
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="food-card">
+
+    <h3>No sales data yet.</h3>
+
+    <p class="description">
+        Customer orders will appear here.
+    </p>
+
+</div>
+
+{% endif %}
+
+
+<br><br>
+
+
+<!-- ADMIN ACTIONS -->
+
+<div class="ai-box">
+
+    <h2>⚙️ Admin Controls</h2>
+
+    <p style="margin-top:10px;">
+        Manage food items and orders from the Django Admin Panel.
+    </p>
+
+    <a href="/admin/"
+       class="btn btn-ai">
+
+        👑 Open Admin Panel
+
+    </a>
+
+</div>
+
+
+{% endblock %}
